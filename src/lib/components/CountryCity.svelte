@@ -2,19 +2,26 @@
     interface Props {
         name: string;
         district: string;
+        population: string;
     }
 
-    let { name, district }: Props = $props();
+    let { name, district, population }: Props = $props();
 </script>
 
-<li class="wrapper">
-    <p class="name">{name}</p>
-    <div class="label-value-wrapper">
-        <p class="label">District</p>
-        <p class="value">{district}</p>
-    </div>
-</li>
+<tr class="row">
+    <td class="cell">{name}</td>
+    <td class="cell">{district}</td>
+    <td class="cell">{population}</td>
+</tr>
 
 <style>
-    
+    .row {
+        &:hover {
+            background-color: var(--bg-3);
+        }
+    }
+
+    .cell {
+        padding: 0.5rem 0.75rem;
+    }
 </style>

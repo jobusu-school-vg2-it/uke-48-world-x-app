@@ -65,14 +65,21 @@
     <div class="header">
         <h2>Cities in {data.country.name}</h2>
     </div>
-    <div class="search-wrapper">
-        <input type="text" class="search-bar" bind:value={citySearchText} placeholder="Search...">
-    </div>
-    <ul class="cities-list">
-        {#each data.cities as city}
-            <CountryCity {...city}/>
-        {/each}
-    </ul>
+    <div class="search-wrapper"></div>
+    <table class="cities-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>District</th>
+                <th>Population</th>
+            </tr>
+        </thead>
+        <tbody>
+            {#each data.cities as city}
+                <CountryCity {...city} population={digitGroupNumber(city.population)} />
+            {/each}
+        </tbody>
+    </table>
 </section>
 
 <style>
@@ -102,23 +109,25 @@
         .search-wrapper {
             padding-bottom: 0.75rem;
             margin-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-1); 
         }
-    }
 
-    .search-bar {
-        background-color: var(--bg-2);
-        color: var(--text);
+        .cities-table {
+            width: 100%;
+            margin-bottom: 3rem;
 
-        border: 1px solid var(--border-1);
-        border-radius: 4px;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid var(--border-1);
+            border-radius: 4px;
 
-        padding: 0.25rem 0.5rem;
-        font-size: 1rem;
+            thead tr {
+                background-color: var(--bg-2);
+            }
 
-        &:focus {
-            outline: none;
-            border-color: var(--accent);
+            th {
+                padding: 0.5rem 0.75rem;
+                text-align: left;
+            }
         }
     }
 </style>
