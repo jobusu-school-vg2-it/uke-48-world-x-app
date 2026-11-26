@@ -22,6 +22,11 @@
 </section>
 
 <style>
+    header {
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border-1);
+    }
+
     .search-bar {
         background-color: var(--bg-2);
         color: var(--text);
@@ -29,6 +34,7 @@
         border: 1px solid var(--border-1);
         border-radius: 4px;
 
+        width: 50%;
         padding: 0.25rem 0.5rem;
         font-size: 1rem;
 
