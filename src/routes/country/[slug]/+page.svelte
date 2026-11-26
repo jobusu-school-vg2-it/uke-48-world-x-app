@@ -4,6 +4,9 @@
     import CountryImage from '#lib/components/CountryImage.svelte';
     import CountryCity from '#lib/components/CountryCity.svelte';
 
+    import Fa from 'svelte-fa';
+    import { faPlus } from '@fortawesome/free-solid-svg-icons';
+
     import type { PageProps } from './$types';
     let { data }: PageProps = $props();
 
@@ -11,7 +14,7 @@
         return new Intl.NumberFormat('nb-NO').format(number);
     }
 
-    let citySearchText = $state('');
+    function addCityButton() {}
 </script>
 
 <section class="country">
@@ -64,8 +67,10 @@
 <section class="cities">
     <div class="header">
         <h2>Cities in {data.country.name}</h2>
+        <HollowButton onclick={addCityButton} tooltip="Add city to list" --size="1.75rem">
+            <Fa icon={faPlus} />
+        </HollowButton>
     </div>
-    <div class="search-wrapper"></div>
     <table class="cities-table">
         <thead>
             <tr>
@@ -106,9 +111,12 @@
     }
 
     .cities {
-        .search-wrapper {
-            padding-bottom: 0.75rem;
+        .header {
             margin-bottom: 0.75rem;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .cities-table {
