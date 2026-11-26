@@ -6,9 +6,9 @@ import { fetchAllCitiesInCountry } from '#lib/server/city.service.ts';
 export const load: PageServerLoad = async ({ params }) => {
     try {
         const [country, countryInfo, cities] = await Promise.all([
-            fetchCountry(params.slug),
-            fetchCountryInfo(params.slug),
-            fetchAllCitiesInCountry(params.slug)
+            fetchCountry(params.code),
+            fetchCountryInfo(params.code),
+            fetchAllCitiesInCountry(params.code)
         ]);
 
         return { country, countryInfo, cities };
