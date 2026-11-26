@@ -1,5 +1,4 @@
 <script lang="ts">
-    import '#lib/global.css';
     import CodexCountry from '#lib/components/CodexCountry.svelte';
 
     import type { PageProps } from './$types';
