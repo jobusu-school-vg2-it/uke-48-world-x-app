@@ -4,9 +4,8 @@
     --main-font-family: 'Roboto', sans-serif;
 
     --bg-1: oklch(0.19 0.02 245);
-    --bg-2: oklch(0.22 0.02 245);
-    --bg-3: oklch(0.24 0.02 245);
-    --bg-4: oklch(0.28 0.02 245);
+    --bg-2: oklch(0.21 0.02 245);
+    --bg-3: oklch(0.23 0.02 245);
 
     --border-1: oklch(0.3 0.03 245);
 
