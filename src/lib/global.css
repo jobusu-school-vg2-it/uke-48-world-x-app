@@ -24,4 +24,5 @@ body {
     padding: 0;
     margin: 0;
     font-family: var(--main-font-family);
+    box-sizing: border-box;
 }
