@@ -6,7 +6,8 @@ function formatRawCity(rawCity: CityDBResponse): City {
         id: rawCity.Id,
         name: rawCity.Name,
         alpha3Code: rawCity.CountryCode,
-        district: rawCity.District
+        district: rawCity.District,
+        population: rawCity.Info.Population
     } as City;
 }
 

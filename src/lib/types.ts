@@ -41,6 +41,9 @@ export interface CityDBResponse extends RowDataPacket {
     Name: string;
     CountryCode: string;
     District: string;
+    Info: {
+        Population: number;
+    }
 }
 
 export interface City {
@@ -48,4 +51,5 @@ export interface City {
     name: string;
     alpha3Code: string;
     district: string;
+    population: number;
 }
