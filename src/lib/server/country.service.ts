@@ -34,6 +34,17 @@ export async function fetchAllCountries(): Promise<Country[]> {
     return rows.map((element) => formatRawCountry(element));
 }
 
+export async function fetchCountriesFromSearch(search: string): Promise<Country[]> {
+    const sqlQuery = `
+        SELECT *
+        FROM country
+        WHERE name LIKE CONCAT(?, "%");
+    `;
+
+    const [rows] = await pool.query<CountryDBResponse[]>(sqlQuery, [search]);
+    return rows.map((element) => formatRawCountry(element));
+}
+
 function formatRawCountryInfo(rawCountryInfo?: CountryInfoDBResponse | null): CountryInfo {
     const countryInfo: CountryInfo = {};
 
