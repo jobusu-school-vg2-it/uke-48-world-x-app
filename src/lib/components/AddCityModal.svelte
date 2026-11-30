@@ -53,6 +53,7 @@
         if (cityPayload !== false) {
             const response = await fetch('/api/city', {
                 method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(cityPayload)
             });
 
