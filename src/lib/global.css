@@ -12,6 +12,7 @@
     --border-1: oklch(0.3 0.03 245);
 
     --accent: oklch(0.72 0.12 78);
+    --danger: oklch(0.7 0.1 30);
 
     --text: oklch(0.96 0.02 245);
     --text-muted: oklch(0.76 0.03 245);
