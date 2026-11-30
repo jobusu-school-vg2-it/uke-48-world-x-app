@@ -1,3 +1,4 @@
+name: elev24-prosjekt
 services:
   app:
     image: elev24-app:latest
@@ -10,7 +11,7 @@ services:
 
     environment:
       DB_HOST: db
-      DB_PORT: ${DB_PORT}
+      DB_PORT: ${DB_PORT:-3306}
 
     depends_on:
       db:
