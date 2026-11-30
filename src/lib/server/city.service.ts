@@ -21,3 +21,14 @@ export async function fetchAllCitiesInCountry(alpha3Code: string): Promise<City[
     const [rows] = await pool.query<CityDBResponse[]>(sqlQuery, [alpha3Code]);
     return rows.map((rawCity) => formatRawCity(rawCity));
 }
+
+export async function addCityToDb(city: City) {
+    const sqlQuery = `
+        INSERT INTO city
+        (Name, CountryCode, District, Info) VALUES (?, ?, ?, ?);
+    `;
+
+    const sqlValues = [city.name, city.alpha3Code, city.district, JSON.stringify({ Population: city.population })];
+
+    await pool.query(sqlQuery, sqlValues);
+}
