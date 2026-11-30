@@ -18,18 +18,23 @@
     let CountrySvg = $derived(countryImages[`../assets/country-images/${alpha2Code}.svg`]);
 </script>
 
-{#if CountrySvg}
-    <div class="image-wrapper">
+<div class="image-wrapper">
+    {#if CountrySvg}
         <a href={isLink ? `country/${alpha3Code}` : undefined}>
             <CountrySvg class="country-image" />
         </a>
-    </div>
-{/if}
+    {:else}
+        <a href={isLink ? `country/${alpha3Code}` : undefined} class="missing-text">
+            Image missing
+        </a>
+    {/if}
+</div>
 
 <style>
     .image-wrapper {
         background-color: var(--wrapper-color, var(--bg-2));
         border-radius: 8px;
+        height: 100%;
     }
 
     :global(.country-image) {
@@ -40,5 +45,19 @@
 
     :global(.country-image path) {
         fill: currentColor;
+    }
+
+    .missing-text {
+        font-family: monospace;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        height: 100%;
+
+        color: var(--text-muted, currentColor);
+        text-decoration: none;
     }
 </style>
