@@ -9,7 +9,10 @@
     let dialog: HTMLDialogElement | undefined = $state();
 
     $effect(() => {
-        if (showModal && dialog) dialog.showModal();
+        if (!dialog) return;
+
+        if (showModal && !dialog.open) dialog.showModal();
+        else if (!showModal && dialog.open) dialog.close();
     });
 
     function onclose() {

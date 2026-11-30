@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { refreshAll } from '$app/navigation';
     import HollowButton from './core/HollowButton.svelte';
     import Modal from './core/Modal.svelte';
 
@@ -50,17 +51,31 @@
 
         const cityPayload = parseAndValidateInputs();
 
-        if (cityPayload !== false) {
+        if (cityPayload === false) {
+            status = 'error';
+            return;
+        }
+
+        try {
             const response = await fetch('/api/city', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(cityPayload)
             });
 
-            status = response.ok ? 'success' : 'error';
+            if (!response.ok) {
+                status = 'error';
+                return;
+            }
+        } catch (cause) {
+            console.error('Failed to add city', cause);
+            status = 'error';
+            return;
         }
 
+        status = 'success';
         showModal = false;
+        await refreshAll();
     }
 </script>
 
@@ -93,6 +108,9 @@
                 required
             />
         </div>
+        {#if status === 'error'}
+            <p role="alert">Could not add city. Check the fields and try again.</p>
+        {/if}
         <HollowButton>{status === 'submitting' ? 'Submitting...' : 'Submit'}</HollowButton>
     </form>
 </Modal>
