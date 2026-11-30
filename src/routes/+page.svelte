@@ -12,7 +12,7 @@
         clearTimeout(searchDebounceTimer);
 
         const params = new URLSearchParams({ search: searchText.trim() });
-        const response = await fetch(`/api/country/search?${params}`);
+        const response = await fetch(`/api/countrySearch?${params}`);
 
         if (response.ok) {
             searchResults = (await response.json()) as Country[];
