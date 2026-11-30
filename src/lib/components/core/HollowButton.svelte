@@ -1,8 +1,8 @@
 <script lang="ts">
     interface Props {
-        onclick: () => void;
+        onclick?: () => void;
         children: import("svelte").Snippet;
-        tooltip: string;
+        tooltip?: string;
     }
 
     let { onclick, children, tooltip }: Props = $props();
