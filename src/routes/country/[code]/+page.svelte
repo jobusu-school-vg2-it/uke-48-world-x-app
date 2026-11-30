@@ -37,7 +37,7 @@
             {#if data.countryInfo.surfaceAreaInSquareKM}
                 <CountryDetail
                     label="Surface area"
-                    value={digitGroupNumber(data.countryInfo.surfaceAreaInSquareKM)}
+                    value={formatNumber(data.countryInfo.surfaceAreaInSquareKM)}
                     suffix="km²"
                 />
             {/if}
@@ -45,7 +45,7 @@
             {#if data.countryInfo.population}
                 <CountryDetail
                     label="Population"
-                    value={digitGroupNumber(data.countryInfo.population)}
+                    value={formatNumber(data.countryInfo.population)}
                 />
             {/if}
 
@@ -82,7 +82,7 @@
         </thead>
         <tbody>
             {#each data.cities as city}
-                <CountryCity {...city} population={digitGroupNumber(city.population)} />
+                <CountryCity {...city} population={formatNumber(city.population)} />
             {/each}
         </tbody>
     </table>
