@@ -1,6 +1,6 @@
 <script lang="ts">
     import HollowButton from '#lib/components/core/HollowButton.svelte';
-    import CountryDetail from './CountryDetail.svelte';
+    import CountryDetail from '#lib/components/CountryDetail.svelte';
     import CountryImage from '#lib/components/CountryImage.svelte';
     import CountryCity from '#lib/components/CountryCity.svelte';
 
