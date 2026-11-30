@@ -9,9 +9,7 @@
     import CountryDetail from '#lib/components/CountryDetail.svelte';
     import CountryImage from '#lib/components/CountryImage.svelte';
     import CountryCity from '#lib/components/CountryCity.svelte';
-
-    import Fa from 'svelte-fa';
-    import { faPlus } from '@fortawesome/free-solid-svg-icons';
+    import AddCityModal from '#lib/components/AddCityModal.svelte';
 
     import { formatNumber } from '#lib/formatter.ts';
 
@@ -68,7 +66,11 @@
 <section class="cities">
     <div class="header">
         <h2>Cities in {data.country.name}</h2>
-        <HollowButton onclick={addCityButton} tooltip="Add city to list" --size="1.75rem">
+        <HollowButton
+            onclick={() => (showAddCityModal = true)}
+            tooltip="Add city to list"
+            --size="1.75rem"
+        >
             <Fa icon={faPlus} />
         </HollowButton>
     </div>
@@ -87,6 +89,11 @@
         </tbody>
     </table>
 </section>
+<AddCityModal
+    countryName={data.country.name}
+    countryAlpha3Code={data.country.alpha3Code}
+    bind:showModal={showAddCityModal}
+/>
 
 <style>
     .country {
