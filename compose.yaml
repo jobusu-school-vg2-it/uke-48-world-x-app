@@ -1,7 +1,8 @@
 services:
   app:
     build: .
-    container_name: worldx-app
+    container_name: elev24-app
+    restart: unless-stopped
 
     env_file:
       - .env
@@ -19,7 +20,8 @@ services:
 
   db:
     image: mysql:latest
-    container_name: worldx-db
+    container_name: elev24-db
+    restart: unless-stopped
 
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
