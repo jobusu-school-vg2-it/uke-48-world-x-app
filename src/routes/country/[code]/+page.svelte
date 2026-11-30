@@ -1,4 +1,10 @@
 <script lang="ts">
+    import type { PageProps } from './$types';
+    let { data }: PageProps = $props();
+
+    import Fa from 'svelte-fa';
+    import { faPlus } from '@fortawesome/free-solid-svg-icons';
+
     import HollowButton from '#lib/components/core/HollowButton.svelte';
     import CountryDetail from '#lib/components/CountryDetail.svelte';
     import CountryImage from '#lib/components/CountryImage.svelte';
@@ -7,14 +13,9 @@
     import Fa from 'svelte-fa';
     import { faPlus } from '@fortawesome/free-solid-svg-icons';
 
-    import type { PageProps } from './$types';
-    let { data }: PageProps = $props();
+    import { formatNumber } from '#lib/formatter.ts';
 
-    function digitGroupNumber(number: number): string {
-        return new Intl.NumberFormat('nb-NO').format(number);
-    }
-
-    function addCityButton() {}
+    let showAddCityModal = $state(false);
 </script>
 
 <section class="country">
