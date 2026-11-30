@@ -109,7 +109,7 @@
             />
         </div>
         {#if status === 'error'}
-            <p role="alert">Could not add city. Check the fields and try again.</p>
+            <p class="error-text" role="alert">Could not add city. Check the fields and try again.</p>
         {/if}
         <HollowButton>{status === 'submitting' ? 'Submitting...' : 'Submit'}</HollowButton>
     </form>
@@ -168,6 +168,10 @@
                     border-color: var(--accent);
                 }
             }
+        }
+
+        .error-text {
+            color: var(--danger);
         }
     }
 
