@@ -18,10 +18,9 @@
         font-size: var(--font-size, 0.9rem);
 
         border: 1px solid var(--border-1);
-        border-radius: 3px;
+        border-radius: 4px;
 
-        width: var(--size, 1.5rem);
-        height: var(--size, 1.5rem);
+        padding: var(--vertical-padding, 0.5rem) var(--horizontal-padding, 0.75rem);
 
         display: flex;
         align-items: center;
